@@ -1,8 +1,8 @@
 # lighttuning
 
-How much of a pretrained 3D network should be trained for brain scans from a hospital that gave no training data?
+lighttuning adapts pretrained 3D networks to brain MRI and scores every way of tuning at hospitals that gave no training data.
 
-The package holds 13 ways to adapt two public networks for T1-weighted brain MRI, from a new head on frozen features to full fine-tuning, a small network trained from scratch, the program that trains and scores them with every site held out in turn, and four corrections for sites of other studies. It works for age and for sex. It contains no scans and no weights.
+The package holds 13 ways to adapt two public networks for T1-weighted brain MRI, from a new head on frozen features to full fine-tuning, a small network trained from scratch for comparison, the program that trains and scores them with every site held out in turn, and four corrections for sites of other studies. It works for age and for sex. Scans and weights come from their owners.
 
 ## Install
 
@@ -15,7 +15,7 @@ Python 3.10 or later. Training the full networks needs a GPU with 40 GB of memor
 
 ## Try it without scans
 
-The first command writes made-up heads. The cubes are small and training is short, so the errors mean nothing.
+The first command writes made-up heads. The cubes are small and training is short: this run shows the steps, and real scans show the accuracy.
 
 ```
 python -m lighttuning example scans --people 24
