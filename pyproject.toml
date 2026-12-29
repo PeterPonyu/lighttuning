@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lighttuning"
+version = "1.0.0"
+description = "Light and full tuning of pretrained 3D brain-MRI networks, scored at sites without training data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "nibabel", "torch>=2.4", "timm>=1.0.12"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["lighttuning"]

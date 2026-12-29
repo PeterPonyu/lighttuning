@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+*.nii.gz
+*.npy
+*.npz
+*.pt
+*.pth
