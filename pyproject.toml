@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lighttuning"
-version = "1.0.0"
+version = "1.1.0"
 description = "Light and full tuning of pretrained 3D brain-MRI networks, scored at sites without training data"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -26,6 +26,19 @@ def offset(y: np.ndarray, prediction: np.ndarray) -> float:
     return float(np.mean(y - prediction))
 
 
+def expected_error(shift: float, spread: float, labelled: int = 0) -> float:
+    """Mean absolute error at a site whose errors are normal with mean `shift` and standard deviation `spread`: as trained, or with an offset from `labelled` scans."""
+    if labelled:
+        return spread * math.sqrt(2 / math.pi * (1 + 1 / labelled))
+    return spread * math.sqrt(2 / math.pi) * math.exp(-0.5 * (shift / spread) ** 2) + abs(shift) * math.erf(abs(shift) / (spread * math.sqrt(2)))
+
+
+def pays(y: np.ndarray, prediction: np.ndarray) -> bool:
+    """Whether to use the offset, decided from the labelled scans alone: it has to exceed twice its standard error."""
+    d = np.asarray(y, dtype=float) - prediction
+    return bool(abs(d.mean()) > 2 * d.std(ddof=1) / math.sqrt(len(d)))
+
+
 # ---- tuning on with the labelled scans
 def tune_on(model: Tuned, crops: np.ndarray, y: np.ndarray, years: float, rate: float, head_rate: float, passes: int = 20, batch: int = 2, seed: int = 0) -> Tuned:
     """Train the model further on the labelled scans of a site. It starts from its predictions plus the offset `years`."""

@@ -1,8 +1,8 @@
 # lighttuning
 
-lighttuning adapts pretrained 3D networks to brain MRI and scores every way of tuning at hospitals that gave no training data.
+How much of a pretrained 3D network should be trained for brain scans from a hospital that gave no training data?
 
-The package holds 13 ways to adapt two public networks for T1-weighted brain MRI, from a new head on frozen features to full fine-tuning, a small network trained from scratch for comparison, the program that trains and scores them with every site held out in turn, and four corrections for sites of other studies. It works for age and for sex. Scans and weights come from their owners.
+The package holds 13 ways to adapt two public networks for T1-weighted brain MRI, from a new head on frozen features to full fine-tuning, a small network trained from scratch, the program that trains and scores them with every site held out in turn, and four corrections for sites of other studies. It works for age and for sex. It contains no scans and no weights.
 
 ## Install
 
@@ -15,7 +15,7 @@ Python 3.10 or later. Training the full networks needs a GPU with 40 GB of memor
 
 ## Try it without scans
 
-The first command writes made-up heads. The cubes are small and training is short: this run shows the steps, and real scans show the accuracy.
+The first command writes made-up heads. The cubes are small and training is short, so the errors mean nothing.
 
 ```
 python -m lighttuning example scans --people 24
@@ -66,6 +66,8 @@ Every way also trains the head, a layer normalisation and a linear layer.
 | Function | What it does |
 |---|---|
 | `score.after_ten_scans` | error as trained and after one offset per site, the mean residual on ten labelled scans; mean of 20 draws |
+| `correct.pays` | tells from the labelled scans alone whether to use the offset: only if it exceeds twice its standard error |
+| `correct.expected_error` | the error to expect at a site, as trained and with an offset from *k* labelled scans, from the shift of the site and the spread of its errors |
 | `correct.tune_on` | trains a model further on the ten labelled scans |
 | `correct.landmarks`, `standard`, `match` | matches the histogram of a scan, or of its site, to the training study |
 | `correct.without_labels` | moves the features of a site to those of the training sites by scales and biases alone |
@@ -77,6 +79,10 @@ from lighttuning import correct, score
 error = score.after_ten_scans(age, prediction, site)            # {site: (as trained, after the offset)}
 mean, low, high = score.t_interval([after for _, after in error.values()])
 ```
+
+## What tuning changes
+
+`inside.change(start, tuned)` compares a tuned encoder with the pretrained one, part by part: how far the scales, biases and weights of every stage of the CNN, or the blocks of the transformer, have moved relative to their size. In the study, light tuning changed the scales of the CNN by half to twice their size, and full fine-tuning left them almost as they were and rewrote the weights.
 
 ## Licence and citation
 
